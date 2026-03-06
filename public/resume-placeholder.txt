@@ -1,0 +1,10 @@
+# Resume Placeholder
+
+This is a placeholder for your resume PDF. Replace this file with your actual resume PDF.
+
+To add your resume:
+1. Export your resume as a PDF file
+2. Name it "resume.pdf"
+3. Place it in the /public folder of this project
+
+The download button in the navbar will link to this file.

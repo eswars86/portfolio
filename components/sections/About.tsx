@@ -42,75 +42,84 @@ export default function About() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
+        staggerChildren: 0.15,
+        delayChildren: 0.2,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 40, scale: 0.96 },
     visible: {
       opacity: 1,
       y: 0,
+      scale: 1,
       transition: {
-        duration: 0.6,
+        duration: 0.7,
+        ease: [0.22, 1, 0.36, 1] as const,
       },
     },
   };
 
   return (
-    <section id="about" className="py-16 sm:py-20 md:py-24 bg-[#F5EFEB] scroll-mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="py-20 md:py-24 lg:py-32 bg-gradient-to-b from-[#FAF6F3] via-[#F9F5F1] to-[#FEFEFE] scroll-mt-24">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 sm:mb-16"
+          initial={{ opacity: 0, y: 30, scale: 0.95 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as const }}
+          className="text-center mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#2F4156] mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#2F4156] mb-4">
             About Me
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#567C8D] to-[#2F4156] mx-auto rounded-full" />
+          <motion.div 
+            initial={{ width: 0 }}
+            whileInView={{ width: "5rem" }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+            className="h-1 bg-gradient-to-r from-[#567C8D] to-[#2F4156] mx-auto rounded-full" 
+          />
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8 sm:gap-12 md:gap-16 mb-12 sm:mb-16">
+        <div className="grid md:grid-cols-2 gap-12 lg:gap-16 mb-16">
           {/* Left - About Text */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, x: -60, scale: 0.95 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as const, delay: 0.2 }}
             className="space-y-4 sm:space-y-6"
           >
-            <div className="space-y-3 sm:space-y-4">
-              <h3 className="text-xl sm:text-2xl font-semibold text-[#2F4156]">
+            <div className="space-y-4">
+              <h3 className="text-2xl font-semibold text-[#2F4156]">
                 Full Stack Developer & AI Enthusiast
               </h3>
-              <p className="text-sm sm:text-base leading-relaxed text-[#2F4156]/70">
+              <p className="text-base md:text-lg leading-relaxed text-[#2F4156]/70">
                 I'm currently a 2nd-year student at <span className="font-semibold text-[#567C8D]">The Apollo University</span>, pursuing a degree in Software Product Engineering. I'm passionate about creating innovative solutions that bridge technology and real-world problems.
               </p>
-              <p className="text-sm sm:text-base leading-relaxed text-[#2F4156]/70">
+              <p className="text-base md:text-lg leading-relaxed text-[#2F4156]/70">
                 My journey in software development has equipped me with a diverse skill set ranging from modern web technologies to artificial intelligence and machine learning. I thrive in collaborative environments and enjoy tackling challenging problems.
               </p>
             </div>
 
-            <div className="space-y-2 sm:space-y-3 pt-2 sm:pt-4">
+            <div className="space-y-3 pt-4">
               <div className="flex items-start gap-3">
                 <div className="mt-1 w-2 h-2 rounded-full bg-[#567C8D] flex-shrink-0" />
-                <p className="text-sm sm:text-base text-[#2F4156]/70">
+                <p className="text-base md:text-lg text-[#2F4156]/70">
                   <span className="font-semibold text-[#2F4156]">Problem Solver:</span> Strong analytical skills with a focus on efficient algorithms and clean code
                 </p>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-1 w-2 h-2 rounded-full bg-[#567C8D] flex-shrink-0" />
-                <p className="text-sm sm:text-base text-[#2F4156]/70">
+                <p className="text-base md:text-lg text-[#2F4156]/70">
                   <span className="font-semibold text-[#2F4156]">Team Player:</span> Experience in collaborative projects and agile development
                 </p>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-1 w-2 h-2 rounded-full bg-[#567C8D] flex-shrink-0" />
-                <p className="text-sm sm:text-base text-[#2F4156]/70">
+                <p className="text-base md:text-lg text-[#2F4156]/70">
                   <span className="font-semibold text-[#2F4156]">Fast Learner:</span> Constantly exploring new technologies and best practices
                 </p>
               </div>
@@ -119,10 +128,10 @@ export default function About() {
 
           {/* Right - Quick Stats */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, x: 60, scale: 0.95 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
             className="grid grid-cols-2 gap-4 sm:gap-6"
           >
             {[
@@ -133,7 +142,7 @@ export default function About() {
             ].map((stat, index) => (
               <div
                 key={index}
-                className="p-4 sm:p-6 rounded-2xl bg-gradient-to-br from-[#C8D9E6]/30 to-[#F5EFEB]/50 border border-[#C8D9E6] text-center"
+                className="p-6 rounded-xl bg-white border border-gray-200 text-center shadow-sm"
               >
                 <div className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-[#567C8D] to-[#2F4156] bg-clip-text text-transparent mb-2">
                   {stat.value}
@@ -152,24 +161,25 @@ export default function About() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"
+          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           {skills.map((skill, index) => (
             <motion.div
               key={index}
               variants={itemVariants}
-              whileHover={{ y: -5, scale: 1.02 }}
-              className="p-6 sm:p-8 rounded-2xl bg-white border border-[#C8D9E6] shadow-md hover:shadow-xl hover:border-[#567C8D] transition-all duration-300"
+              whileHover={{ y: -8, scale: 1.03 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] as const }}
+              className="p-8 rounded-xl bg-white border border-gray-200 shadow-sm hover:shadow-lg hover:border-[#567C8D] transition-all duration-300"
             >
-              <skill.icon className="text-3xl sm:text-4xl text-[#567C8D] mb-3 sm:mb-4" />
-              <h3 className="text-lg sm:text-xl font-semibold text-[#2F4156] mb-3 sm:mb-4">
+              <skill.icon className="text-4xl text-[#567C8D] mb-4" />
+              <h3 className="text-xl font-semibold text-[#2F4156] mb-4">
                 {skill.category}
               </h3>
               <div className="flex flex-wrap gap-2">
                 {skill.technologies.map((tech, techIndex) => (
                   <span
                     key={techIndex}
-                    className="px-2.5 sm:px-3 py-1 text-xs font-medium rounded-full bg-[#C8D9E6]/40 text-[#2F4156]"
+                    className="px-3 py-1 text-xs font-medium rounded-full bg-[#E8EDF2] text-[#2F4156]"
                   >
                     {tech}
                   </span>

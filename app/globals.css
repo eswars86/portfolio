@@ -47,6 +47,18 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Performance optimizations for smooth animations */
+* {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Optimize hardware acceleration for motion elements */
+[data-motion-id] {
+  transform: translateZ(0);
+  will-change: transform, opacity;
+}
+
 /* Ensure touch targets are at least 44x44px for mobile accessibility */
 @media (max-width: 768px) {
   a, button {

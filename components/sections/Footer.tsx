@@ -1,5 +1,6 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
 import { HiHeart } from 'react-icons/hi';
@@ -41,8 +42,14 @@ const quickLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#F5EFEB] border-t border-[#C8D9E6] text-[#2F4156]/70">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <footer className="bg-gradient-to-b from-[#F9F5F1] via-[#F7F4F0] to-[#F5F1ED] border-t border-gray-200/50 text-[#2F4156]/70">
+      <motion.div 
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-50px" }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as const }}
+        className="max-w-7xl mx-auto px-6 lg:px-8 py-12"
+      >
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 mb-6 sm:mb-8">
           {/* Brand Section */}
           <div className="space-y-3 sm:space-y-4">
@@ -101,7 +108,7 @@ export default function Footer() {
             </p>
           </div>
         </div>
-      </div>
+      </motion.div>
     </footer>
   );
 }

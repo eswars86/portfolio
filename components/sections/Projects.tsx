@@ -61,37 +61,46 @@ export default function Projects() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
+        staggerChildren: 0.12,
+        delayChildren: 0.2,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 50, scale: 0.92 },
     visible: {
       opacity: 1,
       y: 0,
+      scale: 1,
       transition: {
-        duration: 0.6,
+        duration: 0.8,
+        ease: [0.22, 1, 0.36, 1] as const,
       },
     },
   };
 
   return (
-    <section id="projects" className="py-16 sm:py-20 md:py-24 bg-[#F5EFEB] scroll-mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="py-20 md:py-24 lg:py-32 bg-gradient-to-b from-white via-[#FEFEFE] to-[#FCF9F7] scroll-mt-24">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 sm:mb-16"
+          initial={{ opacity: 0, y: 30, scale: 0.95 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as const }}
+          className="text-center mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#2F4156] mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#2F4156] mb-4">
             Featured Projects
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#567C8D] to-[#2F4156] mx-auto rounded-full mb-4" />
-          <p className="text-sm sm:text-base text-[#2F4156]/70 max-w-2xl mx-auto px-4">
+          <motion.div 
+            initial={{ width: 0 }}
+            whileInView={{ width: "5rem" }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as const, delay: 0.3 }}
+            className="h-1 bg-gradient-to-r from-[#567C8D] to-[#2F4156] mx-auto rounded-full mb-4" 
+          />
+          <p className="text-base md:text-lg text-[#2F4156]/70 max-w-2xl mx-auto">
             A collection of my recent work showcasing my skills in full-stack development, AI integration, and modern web technologies.
           </p>
         </motion.div>
@@ -101,29 +110,30 @@ export default function Projects() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"
         >
           {projects.map((project, index) => (
             <motion.div
               key={index}
               variants={itemVariants}
-              whileHover={{ y: -8 }}
-              className="group rounded-2xl bg-white border border-[#C8D9E6] shadow-md hover:shadow-2xl hover:shadow-[#567C8D]/10 overflow-hidden transition-all duration-300"
+              whileHover={{ y: -8, scale: 1.02 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] as const }}
+              className="group rounded-xl bg-white border border-gray-200 shadow-sm hover:shadow-lg overflow-hidden transition-all duration-300"
             >
               {/* Project Image Placeholder */}
-              <div className="relative h-40 sm:h-48 bg-gradient-to-br from-[#C8D9E6] to-[#F5EFEB] overflow-hidden">
+              <div className="relative h-48 bg-gradient-to-br from-[#F8FAFC] to-gray-100 overflow-hidden">
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <HiCode className="text-5xl sm:text-6xl text-[#567C8D] opacity-20" />
+                  <HiCode className="text-6xl text-[#567C8D] opacity-20" />
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
 
               {/* Project Content */}
-              <div className="p-5 sm:p-6 space-y-3 sm:space-y-4">
-                <h3 className="text-lg sm:text-xl font-semibold text-[#2F4156] group-hover:text-[#567C8D] transition-colors">
+              <div className="p-6 space-y-4">
+                <h3 className="text-xl font-semibold text-[#2F4156] group-hover:text-[#567C8D] transition-colors">
                   {project.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#2F4156]/70 leading-relaxed line-clamp-3">
+                <p className="text-sm text-[#2F4156]/70 leading-relaxed line-clamp-3">
                   {project.description}
                 </p>
 
@@ -132,7 +142,7 @@ export default function Projects() {
                   {project.technologies.map((tech, techIndex) => (
                     <span
                       key={techIndex}
-                      className="px-2.5 sm:px-3 py-1 text-xs font-medium rounded-full bg-[#C8D9E6]/40 text-[#2F4156]"
+                      className="px-3 py-1 text-xs font-medium rounded-full bg-[#E8EDF2] text-[#2F4156]"
                     >
                       {tech}
                     </span>

@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { HiSun, HiMoon, HiDownload } from 'react-icons/hi';
+import { motion, AnimatePresence } from 'framer-motion';
+import { HiSun, HiMoon, HiDownload, HiMenu, HiX } from 'react-icons/hi';
 import { useTheme } from '../ThemeProvider';
 
 const navLinks = [
@@ -17,6 +17,7 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
@@ -43,6 +44,10 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const handleMobileMenuClick = () => {
+    setIsMobileMenuOpen(false);
+  };
 
   return (
     <motion.nav
@@ -127,8 +132,57 @@ export default function Navbar() {
                 )}
               </button>
             )}
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="p-2 rounded-full hover:bg-[#C8D9E6]/30 transition-colors duration-300"
+              aria-label="Toggle menu"
+            >
+              {isMobileMenuOpen ? (
+                <HiX className="text-2xl text-[#2F4156]" />
+              ) : (
+                <HiMenu className="text-2xl text-[#2F4156]" />
+              )}
+            </button>
           </div>
         </div>
+
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3 }}
+              className="md:hidden overflow-hidden border-t border-[#C8D9E6]"
+            >
+              <div className="py-4 space-y-2">
+                {navLinks.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={handleMobileMenuClick}
+                    className={`block px-4 py-3 rounded-lg text-base font-medium transition-colors duration-300 ${
+                      activeSection === link.href.substring(1)
+                        ? 'bg-[#C8D9E6]/40 text-[#567C8D]'
+                        : 'text-[#2F4156]/70 hover:bg-[#C8D9E6]/20 hover:text-[#567C8D]'
+                    }`}
+                  >
+                    {link.name}
+                  </a>
+                ))}
+                <a
+                  href="/resume.pdf"
+                  download
+                  className="flex items-center justify-center gap-2 mx-4 mt-4 px-6 py-3 rounded-full border border-[#567C8D] text-[#567C8D] hover:bg-[#C8D9E6]/30 transition-all duration-300"
+                >
+                  <HiDownload className="text-lg" />
+                  <span className="font-medium">Resume</span>
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </motion.nav>
   );

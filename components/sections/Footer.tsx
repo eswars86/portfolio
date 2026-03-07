@@ -42,26 +42,26 @@ const quickLinks = [
 export default function Footer() {
   return (
     <footer className="bg-[#F5EFEB] border-t border-[#C8D9E6] text-[#2F4156]/70">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 mb-6 sm:mb-8">
           {/* Brand Section */}
-          <div className="space-y-4">
-            <h3 className="text-2xl font-bold text-[#2F4156]">Eswar</h3>
-            <p className="text-sm leading-relaxed text-[#2F4156]/70">
+          <div className="space-y-3 sm:space-y-4">
+            <h3 className="text-xl sm:text-2xl font-bold text-[#2F4156]">Eswar</h3>
+            <p className="text-xs sm:text-sm leading-relaxed text-[#2F4156]/70">
               Building innovative solutions with modern web technologies and AI.
               Always learning, always growing.
             </p>
           </div>
 
           {/* Quick Links */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold text-[#2F4156]">Quick Links</h4>
+          <div className="space-y-3 sm:space-y-4">
+            <h4 className="text-base sm:text-lg font-semibold text-[#2F4156]">Quick Links</h4>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-sm text-[#2F4156]/70 hover:text-[#567C8D] transition-colors duration-300"
+                    className="text-xs sm:text-sm text-[#2F4156]/70 hover:text-[#567C8D] transition-colors duration-300"
                   >
                     {link.name}
                   </a>
@@ -71,19 +71,19 @@ export default function Footer() {
           </div>
 
           {/* Social Links */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold text-[#2F4156]">Connect With Me</h4>
-            <div className="flex gap-4">
+          <div className="space-y-3 sm:space-y-4 sm:col-span-2 md:col-span-1">
+            <h4 className="text-base sm:text-lg font-semibold text-[#2F4156]">Connect With Me</h4>
+            <div className="flex gap-3 sm:gap-4">
               {socialLinks.map((social) => (
                 <a
                   key={social.name}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`p-3 rounded-full bg-white border border-[#C8D9E6] text-[#2F4156]/70 ${social.color} hover:scale-110 transition-all duration-300`}
+                  className={`p-2.5 sm:p-3 rounded-full bg-white border border-[#C8D9E6] text-[#2F4156]/70 ${social.color} hover:scale-110 transition-all duration-300`}
                   aria-label={social.name}
                 >
-                  <social.icon className="text-xl" />
+                  <social.icon className="text-lg sm:text-xl" />
                 </a>
               ))}
             </div>
@@ -91,12 +91,12 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-[#C8D9E6]">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-[#2F4156]/60 flex items-center gap-2">
+        <div className="pt-6 sm:pt-8 border-t border-[#C8D9E6]">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4">
+            <p className="text-xs sm:text-sm text-[#2F4156]/60 flex items-center gap-2">
               Built with <HiHeart className="text-red-500 animate-pulse" /> by Eswar
             </p>
-            <p className="text-sm text-[#2F4156]/60">
+            <p className="text-xs sm:text-sm text-[#2F4156]/60">
               © {new Date().getFullYear()} All rights reserved.
             </p>
           </div>
